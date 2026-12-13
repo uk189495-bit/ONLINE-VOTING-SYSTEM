@@ -9,10 +9,14 @@ export function AdminDashboardPage() {
     election,
     candidates,
     voters,
+    reports,
     totalRegisteredVoters,
     addCandidate,
     removeCandidate,
     setElectionStatus,
+    resolveReport,
+    reopenReport,
+    deleteReport,
     actionBusy,
     firebaseUser,
     isAdminUser,
@@ -27,12 +31,25 @@ export function AdminDashboardPage() {
   const [newPos, setNewPos] = useState('Student Council President');
   const [newManifesto, setNewManifesto] = useState('');
   const [voterSearch, setVoterSearch] = useState('');
+  const [reportFilter, setReportFilter] = useState<'All' | 'Open' | 'Resolved'>('All');
+  const [resolvingReportId, setResolvingReportId] = useState<string | null>(null);
+  const [solutionText, setSolutionText] = useState('');
 
   const isActive = election.status === 'Active';
   const turnoutPct =
     totalRegisteredVoters > 0
       ? ((election.totalVotes / totalRegisteredVoters) * 100).toFixed(1)
       : '0.0';
+
+  const openReportsCount = useMemo(
+    () => reports.filter((r) => r.status === 'Open').length,
+    [reports],
+  );
+
+  const filteredReports = useMemo(() => {
+    if (reportFilter === 'All') return reports;
+    return reports.filter((r) => r.status === reportFilter);
+  }, [reports, reportFilter]);
 
   const filteredVoters = useMemo(() => {
     const q = voterSearch.trim().toLowerCase();
@@ -96,6 +113,48 @@ export function AdminDashboardPage() {
     });
   };
 
+  const handleStartResolve = (reportId: string, existingSolution: string) => {
+    setResolvingReportId(reportId);
+    setSolutionText(existingSolution || '');
+  };
+
+  const handleSaveSolution = async (e: FormEvent, reportId: string) => {
+    e.preventDefault();
+    const res = await resolveReport(reportId, solutionText);
+    if (!res.ok) {
+      setAlert({ type: 'error', text: res.error || 'Unable to resolve report.' });
+      return;
+    }
+    setResolvingReportId(null);
+    setSolutionText('');
+    setAlert({
+      type: 'info',
+      text: 'Report marked as Resolved and your solution note is now visible in Help & Reports.',
+    });
+  };
+
+  const handleReopenReport = async (reportId: string) => {
+    const res = await reopenReport(reportId);
+    if (!res.ok) {
+      setAlert({ type: 'error', text: res.error || 'Unable to reopen report.' });
+      return;
+    }
+    setAlert({ type: 'info', text: 'Report reopened for further review.' });
+  };
+
+  const handleDeleteReport = async (reportId: string) => {
+    const res = await deleteReport(reportId);
+    if (!res.ok) {
+      setAlert({ type: 'error', text: res.error || 'Unable to delete report.' });
+      return;
+    }
+    if (resolvingReportId === reportId) {
+      setResolvingReportId(null);
+      setSolutionText('');
+    }
+    setAlert({ type: 'info', text: 'Report removed from the Help Desk queue.' });
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-campus-radial">
       <Navbar variant="admin" />
@@ -155,7 +214,8 @@ export function AdminDashboardPage() {
               </span>
             </div>
             <p className="font-body text-body-md text-dark-on-surface-variant">
-              Manage candidates, monitor registered voters, and control election status.
+              Manage candidates, monitor registered voters, resolve user reports, and control
+              election status.
             </p>
           </div>
 
@@ -494,6 +554,220 @@ export function AdminDashboardPage() {
               </tbody>
             </table>
           </div>
+        </section>
+
+        {/* Support Reports & Suggestions Queue */}
+        <section aria-labelledby="admin-reports-heading" className="flex flex-col gap-gutter-md">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div>
+              <div className="flex flex-wrap items-center gap-gutter-sm">
+                <h2 id="admin-reports-heading" className="font-headline text-headline-md text-dark-on-surface">
+                  Support Reports &amp; Suggestions
+                </h2>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-md tabular-nums">
+                  {openReportsCount} open
+                </span>
+              </div>
+              <p className="font-body text-body-md text-dark-on-surface-variant mt-0.5">
+                Review issues reported by voters or candidates and publish step-by-step solutions.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-gutter-sm">
+              <div
+                role="tablist"
+                aria-label="Filter support reports"
+                className="inline-flex rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-1"
+              >
+                {(['All', 'Open', 'Resolved'] as const).map((tab) => {
+                  const active = reportFilter === tab;
+                  return (
+                    <button
+                      key={tab}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setReportFilter(tab)}
+                      className={`px-3 py-1 rounded font-body text-label-md transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-dark-primary text-dark-on-primary'
+                          : 'text-dark-on-surface-variant hover:text-dark-on-surface'
+                      }`}
+                    >
+                      {tab}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <Link
+                to="/help"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-dark-surface border border-dark-outline-variant font-body text-label-md text-dark-primary hover:bg-dark-primary-soft transition-colors whitespace-nowrap"
+              >
+                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                  support_agent
+                </span>
+                <span>Public Help Desk</span>
+              </Link>
+            </div>
+          </div>
+
+          {filteredReports.length === 0 ? (
+            <div className="bg-dark-surface border border-dark-outline-variant rounded-xl p-gutter-xl text-center">
+              <p className="font-body text-body-md text-dark-on-surface-variant">
+                No {reportFilter === 'All' ? '' : reportFilter.toLowerCase() + ' '}reports in the
+                queue right now.
+              </p>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-gutter-md">
+              {filteredReports.map((report) => {
+                const isEditing = resolvingReportId === report.id;
+                const isResolved = report.status === 'Resolved';
+
+                return (
+                  <article
+                    key={report.id}
+                    className="bg-dark-surface border border-dark-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md"
+                  >
+                    <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-sm">
+                      <div className="flex flex-col gap-1">
+                        <div className="flex flex-wrap items-center gap-gutter-xs">
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-dark-primary-soft text-dark-on-primary-soft font-body text-label-md">
+                            {report.category}
+                          </span>
+                          <span
+                            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-body text-label-md ${
+                              isResolved
+                                ? 'bg-success-container text-on-success-container'
+                                : 'bg-warning-container text-on-warning-container'
+                            }`}
+                          >
+                            <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+                              {isResolved ? 'check_circle' : 'pending'}
+                            </span>
+                            <span>{report.status}</span>
+                          </span>
+                        </div>
+                        <h3 className="font-headline text-headline-sm text-dark-on-surface mt-1">
+                          {report.subject}
+                        </h3>
+                        <p className="font-body text-label-md text-dark-on-surface-variant">
+                          Reported by <span className="font-medium text-dark-on-surface">{report.reporterName}</span>
+                          {report.voterId ? (
+                            <>
+                              {' '}
+                              · Voter ID:{' '}
+                              <span className="font-mono text-dark-primary">{report.voterId}</span>
+                            </>
+                          ) : null}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-gutter-xs shrink-0">
+                        <button
+                          type="button"
+                          disabled={actionBusy}
+                          onClick={() => handleStartResolve(report.id, report.adminSolution)}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-dark-primary text-dark-on-primary font-body text-label-md hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors whitespace-nowrap cursor-pointer disabled:opacity-50"
+                        >
+                          <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                            {isResolved ? 'edit_note' : 'task_alt'}
+                          </span>
+                          <span>{isResolved ? 'Edit Solution' : 'Resolve & Add Solution'}</span>
+                        </button>
+
+                        {isResolved && (
+                          <button
+                            type="button"
+                            disabled={actionBusy}
+                            onClick={() => void handleReopenReport(report.id)}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-dark-surface border border-dark-outline-variant font-body text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors whitespace-nowrap cursor-pointer disabled:opacity-50"
+                          >
+                            Reopen
+                          </button>
+                        )}
+
+                        <button
+                          type="button"
+                          disabled={actionBusy}
+                          onClick={() => void handleDeleteReport(report.id)}
+                          aria-label={`Delete report ${report.subject}`}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-dark-surface border border-dark-outline-variant font-body text-label-md text-dark-error hover:bg-dark-error-container hover:text-dark-on-error-container transition-colors whitespace-nowrap cursor-pointer disabled:opacity-50"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </header>
+
+                    <div className="flex flex-col gap-gutter-sm">
+                      <p className="font-body text-body-md text-dark-on-surface">{report.description}</p>
+
+                      {report.suggestedSolution && (
+                        <div className="rounded-lg px-gutter-md py-2.5 bg-dark-surface-container-low border border-dark-outline-variant">
+                          <span className="font-body text-label-md text-dark-on-surface-variant block">
+                            Reporter&apos;s Suggestion:
+                          </span>
+                          <p className="font-body text-body-md text-dark-on-surface mt-0.5">
+                            {report.suggestedSolution}
+                          </p>
+                        </div>
+                      )}
+
+                      {report.adminSolution && !isEditing && (
+                        <div className="rounded-lg px-gutter-md py-2.5 bg-success-container text-on-success-container border border-dark-outline-variant">
+                          <span className="font-body text-label-md font-semibold block">
+                            Admin Solution:
+                          </span>
+                          <p className="font-body text-body-md mt-0.5">{report.adminSolution}</p>
+                        </div>
+                      )}
+                    </div>
+
+                    {isEditing && (
+                      <form
+                        onSubmit={(e) => void handleSaveSolution(e, report.id)}
+                        className="pt-gutter-sm border-t border-dark-outline-variant flex flex-col gap-gutter-sm"
+                      >
+                        <label className="flex flex-col gap-1.5">
+                          <span className="font-body text-label-lg text-dark-on-surface">
+                            Admin Solution / Help Note
+                          </span>
+                          <textarea
+                            rows={3}
+                            required
+                            value={solutionText}
+                            onChange={(e) => setSolutionText(e.target.value)}
+                            placeholder="Explain the fix or step-by-step instruction so the voter or candidate can resolve the issue..."
+                            className="w-full rounded border border-dark-outline-variant bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-2 focus:ring-dark-primary-soft focus:outline-none"
+                          />
+                        </label>
+                        <div className="flex items-center justify-end gap-gutter-sm">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setResolvingReportId(null);
+                              setSolutionText('');
+                            }}
+                            className="px-gutter-md py-1.5 rounded bg-dark-surface border border-dark-outline-variant font-body text-label-md text-dark-on-surface-variant hover:text-dark-on-surface cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="submit"
+                            disabled={actionBusy}
+                            className="px-gutter-md py-1.5 rounded bg-success text-on-success font-body text-label-md hover:opacity-90 cursor-pointer disabled:opacity-60"
+                          >
+                            {actionBusy ? 'Saving...' : 'Save Solution & Resolve'}
+                          </button>
+                        </div>
+                      </form>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </section>
       </main>
 

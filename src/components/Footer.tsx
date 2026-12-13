@@ -27,6 +27,9 @@ export function Footer({ variant = 'home' }: FooterProps) {
             <Link to="/results" className="font-body text-label-md text-dark-on-surface-variant hover:text-dark-primary whitespace-nowrap">
               Results
             </Link>
+            <Link to="/help" className="font-body text-label-md text-dark-on-surface-variant hover:text-dark-primary whitespace-nowrap">
+              Help &amp; Reports
+            </Link>
           </div>
         </div>
       </footer>
@@ -40,9 +43,14 @@ export function Footer({ variant = 'home' }: FooterProps) {
           <span className="font-body text-body-md text-dark-on-surface-variant">
             Online Voting System · Campus Election Portal
           </span>
-          <Link to="/" className="font-body text-label-md text-dark-primary hover:underline whitespace-nowrap">
-            Back to Home
-          </Link>
+          <div className="flex items-center gap-gutter-lg">
+            <Link to="/help" className="font-body text-label-md text-dark-on-surface-variant hover:text-dark-primary whitespace-nowrap">
+              Help &amp; Reports
+            </Link>
+            <Link to="/" className="font-body text-label-md text-dark-primary hover:underline whitespace-nowrap">
+              Back to Home
+            </Link>
+          </div>
         </div>
       </footer>
     );
@@ -58,15 +66,20 @@ export function Footer({ variant = 'home' }: FooterProps) {
     <footer className="bg-dark-surface-container-low border-t border-dark-outline-variant">
       <div className="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
         <span className="font-body text-body-md text-dark-on-surface-variant">{labelMap[variant]}</span>
-        {variant === 'results' ? (
-          <Link to="/" className="font-body text-label-md text-dark-primary hover:underline whitespace-nowrap">
-            Back to Home
+        <div className="flex items-center gap-gutter-lg">
+          <Link to="/help" className="font-body text-label-md text-dark-on-surface-variant hover:text-dark-primary whitespace-nowrap">
+            Help &amp; Reports
           </Link>
-        ) : (
-          <Link to="/results" className="font-body text-label-md text-dark-primary hover:underline whitespace-nowrap">
-            View Election Results →
-          </Link>
-        )}
+          {variant === 'results' ? (
+            <Link to="/" className="font-body text-label-md text-dark-primary hover:underline whitespace-nowrap">
+              Back to Home
+            </Link>
+          ) : (
+            <Link to="/results" className="font-body text-label-md text-dark-primary hover:underline whitespace-nowrap">
+              View Election Results →
+            </Link>
+          )}
+        </div>
       </div>
     </footer>
   );

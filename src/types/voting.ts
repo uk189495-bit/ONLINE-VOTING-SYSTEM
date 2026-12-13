@@ -97,6 +97,57 @@ export const DEFAULT_CANDIDATES: Candidate[] = [
   },
 ];
 
+export type ReportCategory =
+  | 'Voter ID Not Registered'
+  | 'Candidate Issue'
+  | 'Login / Password Error'
+  | 'Ballot / Voting Error'
+  | 'App Bug / Error'
+  | 'Suggestion';
+
+export type ReportStatus = 'Open' | 'Resolved';
+
+export interface ReportRecord {
+  id: string;
+  reporterUid: string;
+  voterId: string;
+  reporterName: string;
+  category: ReportCategory;
+  subject: string;
+  description: string;
+  suggestedSolution: string;
+  status: ReportStatus;
+  adminSolution: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export const REPORT_CATEGORIES: ReportCategory[] = [
+  'Voter ID Not Registered',
+  'Candidate Issue',
+  'Login / Password Error',
+  'Ballot / Voting Error',
+  'App Bug / Error',
+  'Suggestion',
+];
+
+export const DEFAULT_REPORTS: ReportRecord[] = [
+  {
+    id: 'rep-sample-01',
+    reporterUid: 'demo-stu-2026-0412',
+    voterId: 'STU-2026-0412',
+    reporterName: 'Aarav Sharma',
+    category: 'Voter ID Not Registered',
+    subject: 'New transfer student ID not recognized on login',
+    description:
+      'Tried logging in with a freshly issued student ID before completing the registration form.',
+    suggestedSolution: 'Show a direct link to Voter Registration when ID is missing.',
+    status: 'Resolved',
+    adminSolution:
+      'Please register once on the Voter Registration page using your assigned Voter ID. Once submitted, your Voter ID is activated immediately for login and ballot access.',
+  },
+];
+
 export const DEFAULT_VOTERS: VoterRecord[] = [
   {
     uid: 'demo-stu-2026-0412',

@@ -28,10 +28,13 @@ import {
   Candidate,
   DEFAULT_CANDIDATES,
   DEFAULT_ELECTION,
+  DEFAULT_REPORTS,
   DEFAULT_VOTERS,
   ELECTION_ID,
   ElectionData,
   ElectionStatus,
+  ReportCategory,
+  ReportRecord,
   VoterRecord,
 } from '../types/voting';
 
@@ -39,6 +42,7 @@ const STORAGE_KEYS = {
   election: 'ovs_election_v1',
   candidates: 'ovs_candidates_v1',
   voters: 'ovs_voters_v1',
+  reports: 'ovs_reports_v1',
   sessionVoterId: 'ovs_session_voter_id_v1',
 };
 
@@ -77,6 +81,15 @@ export interface RegisterInput {
   password: string;
 }
 
+export interface SubmitReportInput {
+  reporterName: string;
+  voterId: string;
+  category: ReportCategory;
+  subject: string;
+  description: string;
+  suggestedSolution?: string;
+}
+
 interface VotingContextValue {
   authReady: boolean;
   firebaseUser: User | null;
@@ -86,6 +99,7 @@ interface VotingContextValue {
   election: ElectionData;
   candidates: Candidate[];
   voters: VoterRecord[];
+  reports: ReportRecord[];
   activeVoter: VoterRecord | null;
   ballot: BallotRecord | null;
   totalRegisteredVoters: number;
@@ -100,6 +114,10 @@ interface VotingContextValue {
   removeCandidate: (candidateId: string) => Promise<{ ok: boolean; error?: string }>;
   setElectionStatus: (status: ElectionStatus) => Promise<{ ok: boolean; error?: string }>;
   initializeCloudElection: () => Promise<{ ok: boolean; error?: string; message?: string }>;
+  submitReport: (input: SubmitReportInput) => Promise<{ ok: boolean; error?: string; message?: string }>;
+  resolveReport: (reportId: string, adminSolution: string) => Promise<{ ok: boolean; error?: string }>;
+  reopenReport: (reportId: string) => Promise<{ ok: boolean; error?: string }>;
+  deleteReport: (reportId: string) => Promise<{ ok: boolean; error?: string }>;
 }
 
 const VotingContext = createContext<VotingContextValue | undefined>(undefined);
@@ -120,6 +138,9 @@ export function VotingProvider({ children }: { children: React.ReactNode }) {
   const [localVoters, setLocalVoters] = useState<VoterRecord[]>(() =>
     readStorage(STORAGE_KEYS.voters, DEFAULT_VOTERS),
   );
+  const [localReports, setLocalReports] = useState<ReportRecord[]>(() =>
+    readStorage(STORAGE_KEYS.reports, DEFAULT_REPORTS),
+  );
   const [sessionVoterId, setSessionVoterId] = useState<string>(() =>
     readStorage(STORAGE_KEYS.sessionVoterId, 'STU-2026-0412'),
   );
@@ -128,6 +149,7 @@ export function VotingProvider({ children }: { children: React.ReactNode }) {
   const [cloudCandidates, setCloudCandidates] = useState<Candidate[] | null>(null);
   const [cloudVoter, setCloudVoter] = useState<VoterRecord | null>(null);
   const [cloudVotersList, setCloudVotersList] = useState<VoterRecord[] | null>(null);
+  const [cloudReports, setCloudReports] = useState<ReportRecord[] | null>(null);
   const [cloudBallot, setCloudBallot] = useState<BallotRecord | null>(null);
 
   const isAdminUser = useMemo(() => {
@@ -150,6 +172,10 @@ export function VotingProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     writeStorage(STORAGE_KEYS.voters, localVoters);
   }, [localVoters]);
+
+  useEffect(() => {
+    writeStorage(STORAGE_KEYS.reports, localReports);
+  }, [localReports]);
 
   useEffect(() => {
     writeStorage(STORAGE_KEYS.sessionVoterId, sessionVoterId);
@@ -320,6 +346,52 @@ export function VotingProvider({ children }: { children: React.ReactNode }) {
     }
   }, [authReady, firebaseUser, isAdminUser]);
 
+  // Load reports (all reports for admin, own reports for signed-in voter)
+  const refreshCloudReports = useCallback(async () => {
+    if (!authReady || !firebaseUser) {
+      setCloudReports(null);
+      return;
+    }
+    try {
+      const q = isAdminUser
+        ? query(collection(db, 'reports'), limit(50))
+        : query(
+            collection(db, 'reports'),
+            where('reporterUid', '==', firebaseUser.uid),
+            limit(50),
+          );
+      const snap = await getDocs(q);
+      const items: ReportRecord[] = snap.docs.map((d) => {
+        const data = d.data();
+        return {
+          id: d.id,
+          reporterUid: String(data.reporterUid || ''),
+          voterId: String(data.voterId || ''),
+          reporterName: String(data.reporterName || ''),
+          category: (data.category as ReportCategory) || 'App Bug / Error',
+          subject: String(data.subject || ''),
+          description: String(data.description || ''),
+          suggestedSolution: String(data.suggestedSolution || ''),
+          status: data.status === 'Resolved' ? 'Resolved' : 'Open',
+          adminSolution: String(data.adminSolution || ''),
+          createdAt: data.createdAt,
+          updatedAt: data.updatedAt,
+        };
+      });
+      setCloudReports(items);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.LIST, 'reports');
+    }
+  }, [authReady, firebaseUser, isAdminUser]);
+
+  useEffect(() => {
+    if (authReady && firebaseUser) {
+      void refreshCloudReports();
+    } else {
+      setCloudReports(null);
+    }
+  }, [authReady, firebaseUser, refreshCloudReports]);
+
   useEffect(() => {
     if (isAdminUser) {
       void refreshAdminVoters();
@@ -346,6 +418,13 @@ export function VotingProvider({ children }: { children: React.ReactNode }) {
     }
     return localVoters;
   }, [cloudSynced, cloudVotersList, localVoters]);
+
+  const reports: ReportRecord[] = useMemo(() => {
+    if (firebaseUser && cloudReports) {
+      return cloudReports;
+    }
+    return localReports;
+  }, [firebaseUser, cloudReports, localReports]);
 
   const activeVoter: VoterRecord | null = useMemo(() => {
     if (firebaseUser) {
@@ -787,6 +866,177 @@ export function VotingProvider({ children }: { children: React.ReactNode }) {
     [cloudSynced, isAdminUser],
   );
 
+  const submitReport = useCallback(
+    async (input: SubmitReportInput) => {
+      const reporterName = input.reporterName.trim().slice(0, 100);
+      const voterId = input.voterId.trim().toUpperCase().replace(/[^A-Za-z0-9\-]/g, '').slice(0, 32);
+      const subject = input.subject.trim().slice(0, 140);
+      const description = input.description.trim().slice(0, 1000);
+      const suggestedSolution = (input.suggestedSolution || '').trim().slice(0, 500);
+
+      if (!reporterName || subject.length < 3 || description.length < 5) {
+        return {
+          ok: false,
+          error: 'Please enter your name, a brief subject (3+ chars), and an issue description (5+ chars).',
+        };
+      }
+
+      const reportId = `rep-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+      setActionBusy(true);
+      try {
+        if (firebaseUser && firebaseUser.emailVerified) {
+          await setDoc(doc(db, 'reports', reportId), {
+            reporterUid: firebaseUser.uid,
+            voterId,
+            reporterName,
+            category: input.category,
+            subject,
+            description,
+            suggestedSolution,
+            status: 'Open',
+            adminSolution: '',
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+          await refreshCloudReports();
+          return {
+            ok: true,
+            message: 'Report submitted to the Admin Help Desk. You can track the solution status below.',
+          };
+        }
+
+        const newReport: ReportRecord = {
+          id: reportId,
+          reporterUid: activeVoter?.uid || 'guest-reporter',
+          voterId,
+          reporterName,
+          category: input.category,
+          subject,
+          description,
+          suggestedSolution,
+          status: 'Open',
+          adminSolution: '',
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        };
+        setLocalReports((prev) => [newReport, ...prev]);
+        return {
+          ok: true,
+          message: 'Report submitted to the Admin Help Desk. Admin can now review and resolve it.',
+        };
+      } catch (error) {
+        if (firebaseUser) {
+          handleFirestoreError(error, OperationType.CREATE, `reports/${reportId}`);
+        }
+        return { ok: false, error: 'Failed to submit report.' };
+      } finally {
+        setActionBusy(false);
+      }
+    },
+    [firebaseUser, activeVoter, refreshCloudReports],
+  );
+
+  const resolveReport = useCallback(
+    async (reportId: string, rawSolution: string) => {
+      const adminSolution = rawSolution.trim().slice(0, 1000);
+      if (adminSolution.length < 3) {
+        return { ok: false, error: 'Please enter a clear solution note before resolving.' };
+      }
+
+      setActionBusy(true);
+      try {
+        if (firebaseUser && isAdminUser) {
+          await updateDoc(doc(db, 'reports', reportId), {
+            status: 'Resolved',
+            adminSolution,
+            updatedAt: serverTimestamp(),
+          });
+          await refreshCloudReports();
+          return { ok: true };
+        }
+        if (firebaseUser && !isAdminUser) {
+          return {
+            ok: false,
+            error: 'Sign in with the verified Admin Google account to resolve cloud reports.',
+          };
+        }
+
+        setLocalReports((prev) =>
+          prev.map((r) =>
+            r.id === reportId
+              ? { ...r, status: 'Resolved', adminSolution, updatedAt: new Date().toISOString() }
+              : r,
+          ),
+        );
+        return { ok: true };
+      } catch (error) {
+        if (firebaseUser) {
+          handleFirestoreError(error, OperationType.UPDATE, `reports/${reportId}`);
+        }
+        return { ok: false, error: 'Failed to resolve report.' };
+      } finally {
+        setActionBusy(false);
+      }
+    },
+    [firebaseUser, isAdminUser, refreshCloudReports],
+  );
+
+  const reopenReport = useCallback(
+    async (reportId: string) => {
+      setActionBusy(true);
+      try {
+        if (firebaseUser && isAdminUser) {
+          await updateDoc(doc(db, 'reports', reportId), {
+            status: 'Open',
+            adminSolution: '',
+            updatedAt: serverTimestamp(),
+          });
+          await refreshCloudReports();
+          return { ok: true };
+        }
+        setLocalReports((prev) =>
+          prev.map((r) =>
+            r.id === reportId
+              ? { ...r, status: 'Open', adminSolution: '', updatedAt: new Date().toISOString() }
+              : r,
+          ),
+        );
+        return { ok: true };
+      } catch (error) {
+        if (firebaseUser) {
+          handleFirestoreError(error, OperationType.UPDATE, `reports/${reportId}`);
+        }
+        return { ok: false, error: 'Failed to reopen report.' };
+      } finally {
+        setActionBusy(false);
+      }
+    },
+    [firebaseUser, isAdminUser, refreshCloudReports],
+  );
+
+  const deleteReport = useCallback(
+    async (reportId: string) => {
+      setActionBusy(true);
+      try {
+        if (firebaseUser && isAdminUser) {
+          await deleteDoc(doc(db, 'reports', reportId));
+          await refreshCloudReports();
+          return { ok: true };
+        }
+        setLocalReports((prev) => prev.filter((r) => r.id !== reportId));
+        return { ok: true };
+      } catch (error) {
+        if (firebaseUser) {
+          handleFirestoreError(error, OperationType.DELETE, `reports/${reportId}`);
+        }
+        return { ok: false, error: 'Failed to delete report.' };
+      } finally {
+        setActionBusy(false);
+      }
+    },
+    [firebaseUser, isAdminUser, refreshCloudReports],
+  );
+
   const value: VotingContextValue = {
     authReady,
     firebaseUser,
@@ -796,6 +1046,7 @@ export function VotingProvider({ children }: { children: React.ReactNode }) {
     election,
     candidates,
     voters,
+    reports,
     activeVoter,
     ballot: cloudBallot,
     totalRegisteredVoters,
@@ -810,6 +1061,10 @@ export function VotingProvider({ children }: { children: React.ReactNode }) {
     removeCandidate,
     setElectionStatus,
     initializeCloudElection,
+    submitReport,
+    resolveReport,
+    reopenReport,
+    deleteReport,
   };
 
   return <VotingContext.Provider value={value}>{children}</VotingContext.Provider>;

@@ -122,6 +122,7 @@ export function Navbar({ variant = 'public' }: NavbarProps) {
   const isHome = location.pathname === '/';
   const isLogin = location.pathname === '/login';
   const isRegister = location.pathname === '/register';
+  const isHelp = location.pathname === '/help';
 
   return (
     <header className="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline-variant">
@@ -165,6 +166,14 @@ export function Navbar({ variant = 'public' }: NavbarProps) {
             className="font-body text-label-lg text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change whitespace-nowrap shrink-0"
           >
             Results
+          </Link>
+          <Link
+            to="/help"
+            className={`font-body text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change ${
+              isHelp ? 'text-dark-primary' : 'text-dark-on-surface-variant hover:text-dark-primary'
+            }`}
+          >
+            Help &amp; Reports
           </Link>
           {isLogin ? (
             <Link
@@ -233,6 +242,13 @@ export function Navbar({ variant = 'public' }: NavbarProps) {
             className="py-2 font-body text-label-lg text-dark-on-surface-variant"
           >
             Results
+          </Link>
+          <Link
+            to="/help"
+            onClick={() => setMobileOpen(false)}
+            className="py-2 font-body text-label-lg text-dark-on-surface-variant"
+          >
+            Help &amp; Reports
           </Link>
           <Link
             to={isLogin ? '/register' : '/login'}

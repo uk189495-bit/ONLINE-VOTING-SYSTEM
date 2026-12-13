@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Footer } from '../components/Footer';
 import { Navbar } from '../components/Navbar';
 import { SafeImage } from '../components/SafeImage';
@@ -252,11 +253,22 @@ export function VoterDashboardPage() {
 
           {/* Cast Vote Action Bar */}
           <div className="bg-dark-surface border border-dark-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
-            <p className="font-body text-body-md text-dark-on-surface-variant">
-              {hasVoted
-                ? 'Your ballot has been recorded. Duplicate voting is locked for your Voter ID.'
-                : 'Once cast, your vote is final and cannot be changed.'}
-            </p>
+            <div className="flex flex-col gap-1">
+              <p className="font-body text-body-md text-dark-on-surface-variant">
+                {hasVoted
+                  ? 'Your ballot has been recorded. Duplicate voting is locked for your Voter ID.'
+                  : 'Once cast, your vote is final and cannot be changed.'}
+              </p>
+              <Link
+                to={`/help?category=${encodeURIComponent('Ballot / Voting Error')}&voterId=${encodeURIComponent(activeVoter?.voterId || '')}`}
+                className="inline-flex items-center gap-1 font-body text-label-md text-dark-primary hover:underline self-start"
+              >
+                <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                  support_agent
+                </span>
+                <span>Missing candidate or ballot issue? Report to Admin</span>
+              </Link>
+            </div>
             <button
               type="button"
               disabled={!selectedCandidateId || hasVoted || !isElectionActive || actionBusy}

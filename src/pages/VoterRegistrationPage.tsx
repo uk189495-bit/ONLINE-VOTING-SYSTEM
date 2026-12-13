@@ -143,9 +143,16 @@ export function VoterRegistrationPage() {
               </span>
               <div className="flex flex-col gap-1">
                 <p className="font-body text-body-md">{feedback.text}</p>
-                {feedback.type === 'success' && (
+                {feedback.type === 'success' ? (
                   <Link to="/voter" className="font-body text-label-md underline self-start">
                     Open Voter Dashboard →
+                  </Link>
+                ) : (
+                  <Link
+                    to={`/help?category=${encodeURIComponent('Voter ID Not Registered')}&voterId=${encodeURIComponent(voterId.trim())}`}
+                    className="font-body text-label-md underline self-start"
+                  >
+                    Need help or want to report this issue? Open Help Desk →
                   </Link>
                 )}
               </div>
@@ -364,11 +371,20 @@ export function VoterRegistrationPage() {
             </button>
           </form>
 
-          <div className="pt-gutter-md border-t border-dark-outline-variant text-center">
+          <div className="pt-gutter-md border-t border-dark-outline-variant flex flex-col gap-2 text-center">
             <p className="font-body text-body-md text-dark-on-surface-variant">
               Already registered?
               <Link to="/login" className="font-semibold text-dark-primary hover:underline ml-1">
                 Login
+              </Link>
+            </p>
+            <p className="font-body text-label-md text-dark-on-surface-variant">
+              Facing a registration or Voter ID error?
+              <Link
+                to={`/help?category=${encodeURIComponent('Voter ID Not Registered')}&voterId=${encodeURIComponent(voterId.trim())}`}
+                className="font-semibold text-dark-primary hover:underline ml-1"
+              >
+                Help Desk &amp; Submit Report
               </Link>
             </p>
           </div>

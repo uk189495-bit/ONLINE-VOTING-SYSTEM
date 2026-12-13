@@ -192,6 +192,78 @@
         }
       },
       "required": ["email", "role", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User-submitted issue report, registration error, or suggestion with admin resolution.",
+      "type": "object",
+      "properties": {
+        "reporterUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "voterId": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "reporterName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Voter ID Not Registered",
+            "Candidate Issue",
+            "Login / Password Error",
+            "Ballot / Voting Error",
+            "App Bug / Error",
+            "Suggestion"
+          ]
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "suggestedSolution": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Open", "Resolved"]
+        },
+        "adminSolution": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "reporterUid",
+        "voterId",
+        "reporterName",
+        "category",
+        "subject",
+        "description",
+        "suggestedSolution",
+        "status",
+        "adminSolution",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -214,6 +286,10 @@
     "/admins/{uid}": {
       "schema": { "$ref": "#/entities/AdminRole" },
       "description": "Trusted election administrator allowlist."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Issue reports, Voter ID registration errors, suggestions, and admin solutions."
     }
   }
 }

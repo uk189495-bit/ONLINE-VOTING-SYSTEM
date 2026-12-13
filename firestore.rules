@@ -90,6 +90,22 @@ service cloud.firestore {
         && data.castAt is timestamp;
     }
 
+    function isValidReport(data) {
+      return data.keys().hasAll(['reporterUid', 'voterId', 'reporterName', 'category', 'subject', 'description', 'suggestedSolution', 'status', 'adminSolution', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['reporterUid', 'voterId', 'reporterName', 'category', 'subject', 'description', 'suggestedSolution', 'status', 'adminSolution', 'createdAt', 'updatedAt'])
+        && isValidId(data.reporterUid)
+        && data.voterId is string && data.voterId.size() <= 32
+        && data.reporterName is string && data.reporterName.size() >= 1 && data.reporterName.size() <= 100
+        && data.category in ['Voter ID Not Registered', 'Candidate Issue', 'Login / Password Error', 'Ballot / Voting Error', 'App Bug / Error', 'Suggestion']
+        && data.subject is string && data.subject.size() >= 3 && data.subject.size() <= 140
+        && data.description is string && data.description.size() >= 5 && data.description.size() <= 1000
+        && data.suggestedSolution is string && data.suggestedSolution.size() <= 500
+        && data.status in ['Open', 'Resolved']
+        && data.adminSolution is string && data.adminSolution.size() <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // Elections Collection
     match /elections/{electionId} {
       allow get: if isValidId(electionId);
@@ -207,6 +223,29 @@ service cloud.firestore {
       allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
       allow list: if isAdmin();
       allow create, update, delete: if false;
+    }
+
+    // Reports & Help Desk Suggestions Collection
+    match /reports/{reportId} {
+      allow get: if isValidId(reportId) && (isAdmin() || (isSignedIn() && resource.data.reporterUid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.reporterUid == request.auth.uid);
+      allow create: if isValidId(reportId)
+        && isVerified()
+        && isValidReport(incoming())
+        && incoming().reporterUid == request.auth.uid
+        && incoming().status == 'Open'
+        && incoming().adminSolution == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(reportId)
+        && isSignedIn()
+        && isValidReport(incoming())
+        && incoming().reporterUid == existing().reporterUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminSolution', 'updatedAt']);
+      allow delete: if isValidId(reportId) && isAdmin();
     }
   }
 }

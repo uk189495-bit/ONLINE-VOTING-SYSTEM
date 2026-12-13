@@ -3,6 +3,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { VotingProvider } from './context/VotingContext';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { ElectionResultsPage } from './pages/ElectionResultsPage';
+import { HelpReportsPage } from './pages/HelpReportsPage';
 import { HomePage } from './pages/HomePage';
 import { VoterDashboardPage } from './pages/VoterDashboardPage';
 import { VoterLoginPage } from './pages/VoterLoginPage';
@@ -20,6 +21,7 @@ export default function App() {
             <Route path="/voter" element={<VoterDashboardPage />} />
             <Route path="/admin" element={<AdminDashboardPage />} />
             <Route path="/results" element={<ElectionResultsPage />} />
+            <Route path="/help" element={<HelpReportsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </BrowserRouter>

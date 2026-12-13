@@ -89,7 +89,15 @@ export function VoterLoginPage() {
                 <span className="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">
                   error
                 </span>
-                <p className="font-body text-body-md">{errorMsg}</p>
+                <div className="flex flex-col gap-1">
+                  <p className="font-body text-body-md">{errorMsg}</p>
+                  <Link
+                    to={`/help?category=${encodeURIComponent('Voter ID Not Registered')}&voterId=${encodeURIComponent(voterId.trim())}`}
+                    className="font-body text-label-md underline self-start"
+                  >
+                    Voter ID not working or need help? Submit a report →
+                  </Link>
+                </div>
               </div>
             )}
 
@@ -181,6 +189,15 @@ export function VoterLoginPage() {
                 New voter?
                 <Link to="/register" className="font-semibold text-dark-primary hover:underline ml-1">
                   Register new account
+                </Link>
+              </p>
+              <p className="font-body text-label-md text-dark-on-surface-variant">
+                Facing an error or unregistered ID?
+                <Link
+                  to={`/help?category=${encodeURIComponent('Voter ID Not Registered')}&voterId=${encodeURIComponent(voterId.trim())}`}
+                  className="font-semibold text-dark-primary hover:underline ml-1"
+                >
+                  Help &amp; Submit Report
                 </Link>
               </p>
               <p className="font-body text-label-md text-dark-on-surface-variant">
