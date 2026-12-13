@@ -1,0 +1,6 @@
+{
+  "name": "Online Voting System",
+  "description": "Campus & Student Council Online Voting System with Voter Registration, Ballot Dashboard, Admin Console, and Live Election Results.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

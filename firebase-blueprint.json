@@ -1,0 +1,219 @@
+{
+  "entities": {
+    "Election": {
+      "title": "Election",
+      "description": "Campus election configuration, status, and aggregate vote counters.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Display title of the election.",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Active", "Closed"],
+          "description": "Current lifecycle status of the election."
+        },
+        "baseVoterCount": {
+          "type": "integer",
+          "description": "Verified roster count baseline for turnout calculations."
+        },
+        "totalVotes": {
+          "type": "integer",
+          "description": "Total number of votes cast in this election."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last election update."
+        }
+      },
+      "required": ["title", "status", "baseVoterCount", "totalVotes", "updatedAt"]
+    },
+    "Candidate": {
+      "title": "Candidate",
+      "description": "An approved candidate running in the campus election.",
+      "type": "object",
+      "properties": {
+        "electionId": {
+          "type": "string",
+          "description": "Identifier of the parent election.",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the candidate.",
+          "maxLength": 100
+        },
+        "position": {
+          "type": "string",
+          "description": "Office or position contested.",
+          "maxLength": 100
+        },
+        "manifesto": {
+          "type": "string",
+          "description": "Short candidate platform summary.",
+          "maxLength": 500
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Portrait URL for the candidate card.",
+          "maxLength": 600
+        },
+        "votes": {
+          "type": "integer",
+          "description": "Current vote tally for this candidate."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when candidate was added."
+        }
+      },
+      "required": ["electionId", "name", "position", "manifesto", "photoUrl", "votes", "createdAt"]
+    },
+    "Voter": {
+      "title": "Voter",
+      "description": "Registered voter profile containing PII, Voter ID, and voting state.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the voter.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "voterId": {
+          "type": "string",
+          "description": "Assigned campus Voter ID.",
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Full legal name of the voter.",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Campus email address of the voter.",
+          "maxLength": 160
+        },
+        "mobile": {
+          "type": "string",
+          "description": "Mobile contact number.",
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s]{7,20}$"
+        },
+        "hasVoted": {
+          "type": "boolean",
+          "description": "Whether the voter has already submitted a ballot."
+        },
+        "votedCandidateId": {
+          "type": "string",
+          "description": "ID of the selected candidate once voted, or empty string.",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of registration."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile or ballot update."
+        }
+      },
+      "required": ["uid", "voterId", "fullName", "email", "mobile", "hasVoted", "votedCandidateId", "createdAt", "updatedAt"]
+    },
+    "Ballot": {
+      "title": "Ballot",
+      "description": "Immutable single-vote record keyed by voter UID to enforce one vote per voter.",
+      "type": "object",
+      "properties": {
+        "voterUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the voter casting this ballot.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "voterId": {
+          "type": "string",
+          "description": "Campus Voter ID associated with the ballot.",
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9\\-]+$"
+        },
+        "electionId": {
+          "type": "string",
+          "description": "Target election identifier.",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "candidateId": {
+          "type": "string",
+          "description": "Selected candidate document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "candidateName": {
+          "type": "string",
+          "description": "Display name of the selected candidate.",
+          "maxLength": 100
+        },
+        "castAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the ballot was cast."
+        }
+      },
+      "required": ["voterUid", "voterId", "electionId", "candidateId", "candidateName", "castAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted election administrator record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/elections/{electionId}": {
+      "schema": { "$ref": "#/entities/Election" },
+      "description": "Election metadata, active/closed state, and total vote counter."
+    },
+    "/candidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/Candidate" },
+      "description": "Approved candidates and live vote counts."
+    },
+    "/voters/{voterUid}": {
+      "schema": { "$ref": "#/entities/Voter" },
+      "description": "Private voter profiles and voting status keyed by Auth UID."
+    },
+    "/ballots/{voterUid}": {
+      "schema": { "$ref": "#/entities/Ballot" },
+      "description": "Immutable one-per-voter ballot submissions."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Trusted election administrator allowlist."
+    }
+  }
+}

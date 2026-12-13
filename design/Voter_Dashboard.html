@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voter Dashboard — Online Voting System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c2c4be3d471449bf===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-soft': '#EFF6FF',
+        'light-on-primary-soft': '#1E3A8A',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2C63',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E0E7FF',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#22D3EE',
+        'dark-on-primary': '#031926',
+        'dark-primary-container': '#0E7490',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-primary-soft': '#0C2444',
+        'dark-on-primary-soft': '#67E8F9',
+        'dark-secondary': '#38BDF8',
+        'dark-on-secondary': '#04162B',
+        'dark-secondary-container': '#0E335E',
+        'dark-on-secondary-container': '#BAE6FD',
+        'dark-error': '#FB7185',
+        'dark-on-error': '#4C0519',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FECDD3',
+        'dark-background': '#040C18',
+        'dark-on-background': '#F0F9FF',
+        'dark-surface': '#08172E',
+        'dark-surface-dim': '#040C18',
+        'dark-surface-bright': '#0F274A',
+        'dark-surface-container-lowest': '#030914',
+        'dark-surface-container-low': '#061224',
+        'dark-surface-container': '#0C1F3D',
+        'dark-surface-container-high': '#132B52',
+        'dark-surface-container-highest': '#1B3A6B',
+        'dark-on-surface': '#F0F9FF',
+        'dark-surface-variant': '#0F274A',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#1A365D',
+        'dark-inverse-surface': '#F0F9FF',
+        'dark-inverse-on-surface': '#040C18',
+        'dark-inverse-primary': '#0E7490',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col" style="background: radial-gradient(circle at 80% 12%, #0B356E 0%, #040C18 62%);">
+    <!-- App Shell Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../home/HomePage.html" class="flex items-center gap-gutter-sm text-dark-on-surface">
+          <span class="w-9 h-9 rounded bg-dark-primary text-dark-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">how_to_vote</span>
+          </span>
+          <span class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Online Voting System</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden sm:flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-dark-surface-container border border-dark-outline-variant">
+            <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">account_circle</span>
+            <span class="font-mono text-mono-md text-dark-on-surface" data-design-text-token="mono-md">STU-2026-0412</span>
+          </div>
+
+          <a href="../home/HomePage.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded bg-dark-surface text-dark-primary border border-dark-outline-variant font-body text-label-lg hover:bg-dark-primary-soft transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg">Logout</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Welcome & Election Status Banner -->
+      <section class="bg-dark-surface border border-dark-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Welcome, Aarav Sharma</h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+            Student Council Election 2026 · Voter ID: <span class="font-mono text-dark-on-surface">STU-2026-0412</span>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Election Status Badge -->
+          <div class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant">
+            <span class="font-body text-label-md text-dark-on-surface-variant">Election Status:</span>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-md">
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              <span data-design-text-token="label-md">Active</span>
+            </span>
+          </div>
+
+          <!-- Voting Status Badge -->
+          <div class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-dark-surface-container-low border border-dark-outline-variant">
+            <span class="font-body text-label-md text-dark-on-surface-variant">Voting Status:</span>
+            <span id="voting-status-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-md">
+              <span id="voting-status-icon" class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+              <span id="voting-status-text" data-design-text-token="label-md">Not Voted Yet</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vote Confirmation / Feedback Message -->
+      <div id="vote-alert" hidden role="status" class="rounded-lg px-gutter-lg py-4 flex items-center gap-gutter-sm bg-success-container text-on-success-container border border-dark-outline-variant">
+        <span class="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">check_circle</span>
+        <p id="vote-alert-text" class="font-body text-body-lg font-medium" data-design-text-token="body-lg"></p>
+      </div>
+
+      <!-- Candidate Selection Section -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Choose Your Candidate</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant mt-1" data-design-text-token="body-md">
+              Select one candidate below and click Cast Vote to submit your ballot.
+            </p>
+          </div>
+          <span id="selected-summary" class="font-body text-label-lg text-dark-primary" data-design-text-token="label-lg">No candidate selected</span>
+        </div>
+
+        <!-- Three Candidate Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Candidate 1 -->
+          <article data-candidate-card="Priya Nair" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-dark-surface border-2 border-dark-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAaxHBXDC7RPMalN_MOz5lRkwB6FvnjYJT8FlREuDrZng7H9Delh-laTGSzgHboiNsCR-zCJb5QSnpuahis7DLGywCq4dsqXzpsKEdXq7l58Cy4hA76er7HbOdMF4OjvFcnxukPwGcMGE1nXhKkLG3o_sSfvDguaKf2PJIgCr9RXfjj6ki9lIV4RWQ7JaeoTc6GPkKu887B5BmmrAe67rvjEPhxS8Y_D26ZUKdJgdkZUCmkPizTk_jDag" alt="Portrait of Priya Nair" class="w-16 h-16 rounded-full object-cover border border-dark-outline-variant shrink-0" data-stitch-original-src="90d1d782479b1593===../../images/candidate_priya.jpg">
+                <header class="flex flex-col gap-0.5">
+                  <h3 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Priya Nair</h3>
+                  <p class="font-body text-label-lg text-dark-primary" data-design-text-token="label-lg">Student Council President</p>
+                </header>
+              </div>
+              <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+                Advocating for 24/7 exam-week library access, transparent club budgets, and stronger campus placement support.
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-dark-outline-variant">
+              <button type="button" onclick="selectCandidate(&#39;Priya Nair&#39;, this)" class="candidate-select-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-dark-primary-soft text-dark-primary font-body text-label-lg hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">radio_button_unchecked</span>
+                <span data-design-text-token="label-lg">Select Candidate</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Candidate 2 -->
+          <article data-candidate-card="Arjun Mehta" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-dark-surface border-2 border-dark-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCstMrsMLVZvbdGTn6RK_coEYmzpSdMAEonnrrl__mrZkF19q_VsrxUK6EcDR4bhUmHEsnMOXExx__gGYUsDU24tmBZjaBI0OmdsisWWFA1IyxJwvFvYa2SdUGt8FEBp-JWXWxVTf3Bw3WoiBT-OoUdXFddkNVlMstS2eEDoxwY4uI-8iR9QJbS1mw89cFDEzQDZY1STbAcVOOKQuyH-iU8tt22_QInekLJAfThx86qpDSsn3pmBdcEVQ" alt="Portrait of Arjun Mehta" class="w-16 h-16 rounded-full object-cover border border-dark-outline-variant shrink-0" data-stitch-original-src="1a48dc867d49a63c===../../images/candidate_arjun.jpg">
+                <header class="flex flex-col gap-0.5">
+                  <h3 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Arjun Mehta</h3>
+                  <p class="font-body text-label-lg text-dark-primary" data-design-text-token="label-lg">Student Council President</p>
+                </header>
+              </div>
+              <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+                Focused on upgrading campus Wi-Fi, expanding inter-college tech fests, and subsidizing student transit passes.
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-dark-outline-variant">
+              <button type="button" onclick="selectCandidate(&#39;Arjun Mehta&#39;, this)" class="candidate-select-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-dark-primary-soft text-dark-primary font-body text-label-lg hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">radio_button_unchecked</span>
+                <span data-design-text-token="label-lg">Select Candidate</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Candidate 3 -->
+          <article data-candidate-card="Meera Krishnan" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-dark-surface border-2 border-dark-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCOnRydZ8XIx5jvHUgC0-bYf4vz-lAzGKjTtlsuNRJIf_s-G9GoSlZzg6dfUBVOyFx7whg10VKyXhRDWnjz1MSEtZlYoIaGrnfsqo7hDv7_PRkaiugvmb2sDaZsfOkUAIMOs-uu2X-tOsoUbFyaZDFLLuKMV1XhVifhEe6sjT9ed8P2m_ljAaxzAqG2WoMyFNU4Yb-r9QTyb-5BLio54v1sb25vhdyIzEqNmKQQQH4Mkr4jAKqqdYY2nw" alt="Portrait of Meera Krishnan" class="w-16 h-16 rounded-full object-cover border border-dark-outline-variant shrink-0" data-stitch-original-src="56471dc3365cd2c2===../../images/candidate_meera.jpg">
+                <header class="flex flex-col gap-0.5">
+                  <h3 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Meera Krishnan</h3>
+                  <p class="font-body text-label-lg text-dark-primary" data-design-text-token="label-lg">Student Council President</p>
+                </header>
+              </div>
+              <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+                Committed to green campus initiatives, student mental wellness workshops, and open monthly town halls.
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-dark-outline-variant">
+              <button type="button" onclick="selectCandidate(&#39;Meera Krishnan&#39;, this)" class="candidate-select-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-dark-primary-soft text-dark-primary font-body text-label-lg hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">radio_button_unchecked</span>
+                <span data-design-text-token="label-lg">Select Candidate</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Cast Vote Action Bar -->
+        <div class="bg-dark-surface border border-dark-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+            Once cast, your vote is final and cannot be changed.
+          </p>
+          <button id="cast-vote-btn" type="button" disabled onclick="castVote()" data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded bg-dark-surface-container-high text-dark-outline font-body text-label-lg cursor-not-allowed transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">how_to_vote</span>
+            <span data-design-text-token="label-lg">Cast Vote</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-surface-container-low border-t border-dark-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <span class="font-body text-body-md text-dark-on-surface-variant">Online Voting System · Voter Portal</span>
+        <a href="../election-results/ElectionResults.html" class="font-body text-label-md text-dark-primary hover:underline">View Election Results →</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    var selectedCandidate = null;
+    var hasVoted = false;
+
+    function selectCandidate(name, btnEl) {
+      if (hasVoted) return;
+      selectedCandidate = name;
+
+      var cards = document.querySelectorAll('[data-candidate-card]');
+      cards.forEach(function (card) {
+        var btn = card.querySelector('.candidate-select-btn');
+        var icon = btn.querySelector('.material-symbols-outlined');
+        var label = btn.querySelector('[data-design-text-token]');
+        if (card.getAttribute('data-candidate-card') === name) {
+          card.classList.remove('border-dark-outline-variant');
+          card.classList.add('border-dark-primary', 'bg-dark-primary-soft');
+          btn.classList.remove('bg-dark-primary-soft', 'text-dark-primary');
+          btn.classList.add('bg-dark-primary', 'text-dark-on-primary');
+          icon.textContent = 'check_circle';
+          label.textContent = 'Selected';
+        } else {
+          card.classList.add('border-dark-outline-variant');
+          card.classList.remove('border-dark-primary', 'bg-dark-primary-soft');
+          btn.classList.add('bg-dark-primary-soft', 'text-dark-primary');
+          btn.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+          icon.textContent = 'radio_button_unchecked';
+          label.textContent = 'Select Candidate';
+        }
+      });
+
+      document.getElementById('selected-summary').textContent = 'Selected: ' + name;
+      var castBtn = document.getElementById('cast-vote-btn');
+      castBtn.disabled = false;
+      castBtn.className = 'w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded bg-dark-primary text-dark-on-primary font-body text-label-lg shadow-sm hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change cursor-pointer';
+    }
+
+    function castVote() {
+      if (!selectedCandidate || hasVoted) return;
+      hasVoted = true;
+
+      var badge = document.getElementById('voting-status-badge');
+      badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-md';
+      document.getElementById('voting-status-icon').textContent = 'check_circle';
+      document.getElementById('voting-status-text').textContent = 'Already Voted';
+
+      var alertBox = document.getElementById('vote-alert');
+      alertBox.hidden = false;
+      document.getElementById('vote-alert-text').textContent = 'Thank you! Your vote for ' + selectedCandidate + ' has been recorded securely.';
+
+      var castBtn = document.getElementById('cast-vote-btn');
+      castBtn.disabled = true;
+      castBtn.className = 'w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded bg-dark-surface-container-high text-dark-outline font-body text-label-lg cursor-not-allowed';
+      castBtn.querySelector('[data-design-text-token]').textContent = 'Vote Submitted';
+
+      document.querySelectorAll('.candidate-select-btn').forEach(function (b) {
+        b.disabled = true;
+        b.classList.add('opacity-70', 'cursor-not-allowed');
+      });
+    }
+  </script>
+
+
+</body></html>

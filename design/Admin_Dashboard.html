@@ -1,0 +1,463 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Online Voting System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c2c4be3d471449bf===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-soft': '#EFF6FF',
+        'light-on-primary-soft': '#1E3A8A',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2C63',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E0E7FF',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#22D3EE',
+        'dark-on-primary': '#031926',
+        'dark-primary-container': '#0E7490',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-primary-soft': '#0C2444',
+        'dark-on-primary-soft': '#67E8F9',
+        'dark-secondary': '#38BDF8',
+        'dark-on-secondary': '#04162B',
+        'dark-secondary-container': '#0E335E',
+        'dark-on-secondary-container': '#BAE6FD',
+        'dark-error': '#FB7185',
+        'dark-on-error': '#4C0519',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FECDD3',
+        'dark-background': '#040C18',
+        'dark-on-background': '#F0F9FF',
+        'dark-surface': '#08172E',
+        'dark-surface-dim': '#040C18',
+        'dark-surface-bright': '#0F274A',
+        'dark-surface-container-lowest': '#030914',
+        'dark-surface-container-low': '#061224',
+        'dark-surface-container': '#0C1F3D',
+        'dark-surface-container-high': '#132B52',
+        'dark-surface-container-highest': '#1B3A6B',
+        'dark-on-surface': '#F0F9FF',
+        'dark-surface-variant': '#0F274A',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#1A365D',
+        'dark-inverse-surface': '#F0F9FF',
+        'dark-inverse-on-surface': '#040C18',
+        'dark-inverse-primary': '#0E7490',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col" style="background: radial-gradient(circle at 80% 12%, #0B356E 0%, #040C18 62%);">
+    <!-- App Shell Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../home/HomePage.html" class="flex items-center gap-gutter-sm text-dark-on-surface">
+          <span class="w-9 h-9 rounded bg-dark-primary text-dark-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">how_to_vote</span>
+          </span>
+          <span class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Online Voting System</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-primary-soft text-dark-on-primary-soft font-body text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">admin_panel_settings</span>
+            <span>Admin Portal</span>
+          </span>
+
+          <a href="../home/HomePage.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded bg-dark-surface text-dark-primary border border-dark-outline-variant font-body text-label-lg hover:bg-dark-primary-soft transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg">Logout</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Welcome & Election Controls -->
+      <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Welcome Admin</h1>
+            <span id="admin-election-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-body text-label-md">
+              <span id="admin-election-dot" class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              <span id="admin-election-text" data-design-text-token="label-md">Election Active</span>
+            </span>
+          </div>
+          <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+            Manage candidates, monitor registered voters, and control election status.
+          </p>
+        </div>
+
+        <!-- Primary Admin Action Buttons -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" onclick="toggleAddCandidateModal(true)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-dark-primary text-dark-on-primary font-body text-label-lg shadow-sm hover:bg-dark-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg">Add Candidate</span>
+          </button>
+
+          <button type="button" onclick="setElectionStatus(&#39;Active&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-success text-on-success font-body text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-lg">Start Election</span>
+          </button>
+
+          <button type="button" onclick="setElectionStatus(&#39;Closed&#39;)" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-dark-error text-dark-on-error font-body text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">stop_circle</span>
+            <span data-design-text-token="label-lg">Close Election</span>
+          </button>
+
+          <a href="../election-results/ElectionResults.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-dark-surface text-dark-primary border border-dark-outline-variant font-body text-label-lg shadow-sm hover:bg-dark-primary-soft transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">View Results</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Status Notification Banner -->
+      <div id="admin-alert" hidden role="status" class="rounded-lg px-gutter-md py-3 flex items-center gap-gutter-sm bg-dark-primary-soft text-dark-on-primary-soft border border-dark-outline-variant">
+        <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">info</span>
+        <p id="admin-alert-text" class="font-body text-body-md" data-design-text-token="body-md"></p>
+      </div>
+
+      <!-- 3 KPI Summary Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-dark-surface border border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-body text-label-lg text-dark-on-surface-variant" data-design-text-token="label-lg">Total Registered Voters</h2>
+            <span class="w-9 h-9 rounded-md bg-dark-primary-soft text-dark-primary flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px]">group</span>
+            </span>
+          </header>
+          <div>
+            <p class="font-headline text-headline-lg text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">482</p>
+            <p class="font-body text-body-md text-dark-on-surface-variant mt-1" data-design-text-token="body-md">Verified student &amp; club members</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-dark-surface border border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-body text-label-lg text-dark-on-surface-variant" data-design-text-token="label-lg">Total Candidates</h2>
+            <span class="w-9 h-9 rounded-md bg-dark-primary-soft text-dark-primary flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px]">person_search</span>
+            </span>
+          </header>
+          <div>
+            <p id="total-candidates-count" class="font-headline text-headline-lg text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">3</p>
+            <p class="font-body text-body-md text-dark-on-surface-variant mt-1" data-design-text-token="body-md">Approved for 2026 ballot</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-dark-surface border border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-body text-label-lg text-dark-on-surface-variant" data-design-text-token="label-lg">Total Votes</h2>
+            <span class="w-9 h-9 rounded-md bg-dark-primary-soft text-dark-primary flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px]">how_to_vote</span>
+            </span>
+          </header>
+          <div>
+            <p class="font-headline text-headline-lg text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">347</p>
+            <p class="font-body text-body-md text-dark-on-surface-variant mt-1" data-design-text-token="body-md">72.0% voter turnout so far</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Candidate Management Table -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Candidate Management</h2>
+          <span class="font-body text-label-md text-dark-on-surface-variant">3 active candidates</span>
+        </div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-dark-surface border border-dark-outline-variant rounded-xl shadow-sm">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-dark-surface-container-low border-b border-dark-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-lg py-3.5 font-body text-label-md text-dark-on-surface-variant uppercase tracking-wider">Candidate Name</th>
+                <th scope="col" class="px-gutter-lg py-3.5 font-body text-label-md text-dark-on-surface-variant uppercase tracking-wider">Position</th>
+                <th scope="col" class="px-gutter-lg py-3.5 font-body text-label-md text-dark-on-surface-variant uppercase tracking-wider text-right">Votes</th>
+                <th scope="col" class="px-gutter-lg py-3.5 font-body text-label-md text-dark-on-surface-variant uppercase tracking-wider text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="candidates-tbody" class="divide-y divide-dark-outline-variant">
+              <tr class="hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-4 font-body text-body-md text-dark-on-surface font-medium">Priya Nair</td>
+                <td class="px-gutter-lg py-4 font-body text-body-md text-dark-on-surface-variant">Student Council President</td>
+                <td class="px-gutter-lg py-4 font-mono text-mono-md text-dark-on-surface text-right tabular-nums">148</td>
+                <td class="px-gutter-lg py-4 text-right">
+                  <button type="button" class="font-body text-label-md text-dark-error hover:underline">Remove</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-4 font-body text-body-md text-dark-on-surface font-medium">Arjun Mehta</td>
+                <td class="px-gutter-lg py-4 font-body text-body-md text-dark-on-surface-variant">Student Council President</td>
+                <td class="px-gutter-lg py-4 font-mono text-mono-md text-dark-on-surface text-right tabular-nums">112</td>
+                <td class="px-gutter-lg py-4 text-right">
+                  <button type="button" class="font-body text-label-md text-dark-error hover:underline">Remove</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-4 font-body text-body-md text-dark-on-surface font-medium">Meera Krishnan</td>
+                <td class="px-gutter-lg py-4 font-body text-body-md text-dark-on-surface-variant">Student Council President</td>
+                <td class="px-gutter-lg py-4 font-mono text-mono-md text-dark-on-surface text-right tabular-nums">87</td>
+                <td class="px-gutter-lg py-4 text-right">
+                  <button type="button" class="font-body text-label-md text-dark-error hover:underline">Remove</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Registered Voters Table -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Registered Voters</h2>
+          <span class="font-body text-label-md text-dark-on-surface-variant">Showing recent 4 entries</span>
+        </div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-dark-surface border border-dark-outline-variant rounded-xl shadow-sm">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-dark-surface-container-low border-b border-dark-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-lg py-3.5 font-body text-label-md text-dark-on-surface-variant uppercase tracking-wider">Voter ID</th>
+                <th scope="col" class="px-gutter-lg py-3.5 font-body text-label-md text-dark-on-surface-variant uppercase tracking-wider">Full Name</th>
+                <th scope="col" class="px-gutter-lg py-3.5 font-body text-label-md text-dark-on-surface-variant uppercase tracking-wider">Email</th>
+                <th scope="col" class="px-gutter-lg py-3.5 font-body text-label-md text-dark-on-surface-variant uppercase tracking-wider">Mobile</th>
+                <th scope="col" class="px-gutter-lg py-3.5 font-body text-label-md text-dark-on-surface-variant uppercase tracking-wider">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-dark-outline-variant">
+              <tr class="hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-4 font-mono text-mono-md text-dark-primary">STU-2026-0412</td>
+                <td class="px-gutter-lg py-4 font-body text-body-md text-dark-on-surface font-medium">Aarav Sharma</td>
+                <td class="px-gutter-lg py-4 font-body text-body-md text-dark-on-surface-variant">aarav.sharma@campus.edu</td>
+                <td class="px-gutter-lg py-4 font-mono text-mono-md text-dark-on-surface-variant">9876543210</td>
+                <td class="px-gutter-lg py-4">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-md">Not Voted</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-4 font-mono text-mono-md text-dark-primary">STU-2026-0104</td>
+                <td class="px-gutter-lg py-4 font-body text-body-md text-dark-on-surface font-medium">Rohan Verma</td>
+                <td class="px-gutter-lg py-4 font-body text-body-md text-dark-on-surface-variant">rohan.verma@campus.edu</td>
+                <td class="px-gutter-lg py-4 font-mono text-mono-md text-dark-on-surface-variant">9811234567</td>
+                <td class="px-gutter-lg py-4">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-md">Voted</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-4 font-mono text-mono-md text-dark-primary">STU-2026-0219</td>
+                <td class="px-gutter-lg py-4 font-body text-body-md text-dark-on-surface font-medium">Ananya Patel</td>
+                <td class="px-gutter-lg py-4 font-body text-body-md text-dark-on-surface-variant">ananya.patel@campus.edu</td>
+                <td class="px-gutter-lg py-4 font-mono text-mono-md text-dark-on-surface-variant">9845012398</td>
+                <td class="px-gutter-lg py-4">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-md">Voted</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-4 font-mono text-mono-md text-dark-primary">STU-2026-0358</td>
+                <td class="px-gutter-lg py-4 font-body text-body-md text-dark-on-surface font-medium">Kabir Joshi</td>
+                <td class="px-gutter-lg py-4 font-body text-body-md text-dark-on-surface-variant">kabir.joshi@campus.edu</td>
+                <td class="px-gutter-lg py-4 font-mono text-mono-md text-dark-on-surface-variant">9900112233</td>
+                <td class="px-gutter-lg py-4">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-md">Voted</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Add Candidate Modal -->
+    <div id="add-candidate-modal" hidden class="fixed inset-0 z-50 bg-dark-inverse-surface/50 flex items-center justify-center p-gutter-md">
+      <div class="w-full max-w-md bg-dark-surface border border-dark-outline-variant rounded-xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline text-headline-sm text-dark-on-surface">Add New Candidate</h3>
+          <button type="button" onclick="toggleAddCandidateModal(false)" aria-label="Close modal" class="w-8 h-8 rounded flex items-center justify-center text-dark-on-surface-variant hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="add-candidate-form" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-body text-label-lg text-dark-on-surface">Candidate Name</span>
+            <input id="new-cand-name" type="text" required placeholder="e.g. Siddharth Rao" class="w-full rounded border border-dark-outline-variant bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-2 focus:ring-dark-primary-soft focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-body text-label-lg text-dark-on-surface">Position</span>
+            <input id="new-cand-pos" type="text" required value="Student Council President" class="w-full rounded border border-dark-outline-variant bg-dark-surface px-3.5 py-2.5 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-2 focus:ring-dark-primary-soft focus:outline-none">
+          </label>
+          <div class="flex items-center justify-end gap-gutter-sm pt-2">
+            <button type="button" onclick="toggleAddCandidateModal(false)" class="px-gutter-md py-2 rounded bg-dark-surface border border-dark-outline-variant font-body text-label-lg text-dark-on-surface-variant">Cancel</button>
+            <button type="submit" class="px-gutter-md py-2 rounded bg-dark-primary text-dark-on-primary font-body text-label-lg">Save Candidate</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark-surface-container-low border-t border-dark-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <span class="font-body text-body-md text-dark-on-surface-variant">Online Voting System · Admin Dashboard</span>
+        <a href="../election-results/ElectionResults.html" class="font-body text-label-md text-dark-primary hover:underline">View Election Results →</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function showAdminAlert(msg) {
+      var box = document.getElementById('admin-alert');
+      box.hidden = false;
+      document.getElementById('admin-alert-text').textContent = msg;
+    }
+
+    function setElectionStatus(status) {
+      var badge = document.getElementById('admin-election-badge');
+      var dot = document.getElementById('admin-election-dot');
+      var text = document.getElementById('admin-election-text');
+      if (status === 'Active') {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-body text-label-md';
+        dot.className = 'w-2 h-2 rounded-full bg-success';
+        text.textContent = 'Election Active';
+        showAdminAlert('Election has been started. Voters can now cast their ballots.');
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-error-container text-dark-on-error-container font-body text-label-md';
+        dot.className = 'w-2 h-2 rounded-full bg-dark-error';
+        text.textContent = 'Election Closed';
+        showAdminAlert('Election has been closed. Voting is paused and final results are ready.');
+      }
+    }
+
+    function toggleAddCandidateModal(open) {
+      document.getElementById('add-candidate-modal').hidden = !open;
+    }
+
+    document.getElementById('add-candidate-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('new-cand-name').value.trim();
+      var pos = document.getElementById('new-cand-pos').value.trim();
+      if (!name || !pos) return;
+
+      var tbody = document.getElementById('candidates-tbody');
+      var tr = document.createElement('tr');
+      tr.className = 'hover:bg-dark-surface-container-low transition-colors duration-state-change';
+      tr.innerHTML = '<td class="px-gutter-lg py-4 font-body text-body-md text-dark-on-surface font-medium"></td>' +
+        '<td class="px-gutter-lg py-4 font-body text-body-md text-dark-on-surface-variant"></td>' +
+        '<td class="px-gutter-lg py-4 font-mono text-mono-md text-dark-on-surface text-right tabular-nums">0</td>' +
+        '<td class="px-gutter-lg py-4 text-right"><button type="button" class="font-body text-label-md text-dark-error hover:underline">Remove</button></td>';
+      tr.children[0].textContent = name;
+      tr.children[1].textContent = pos;
+      tbody.appendChild(tr);
+
+      var countEl = document.getElementById('total-candidates-count');
+      countEl.textContent = String(tbody.children.length);
+      document.getElementById('new-cand-name').value = '';
+      toggleAddCandidateModal(false);
+      showAdminAlert('Candidate "' + name + '" added to the ballot.');
+    });
+  </script>
+
+
+</body></html>
